@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+audit.sqlite3
+.venv/
+.env
+results/
+
+# ==== 开源发布：不得提交参赛身份材料与申报书备份 ====
+docs/submit/
+docs/_backup/

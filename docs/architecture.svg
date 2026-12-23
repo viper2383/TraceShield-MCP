@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="780" viewBox="0 0 1280 780">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#0a1824"/><stop offset="1" stop-color="#0d2731"/>
+  </linearGradient>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#55d9c9"/></marker>
+</defs>
+<rect width="1280" height="780" fill="url(#bg)"/>
+<text x="72" y="70" font-family="Arial,sans-serif" font-size="37" fill="#e9f7f5" font-weight="700">TraceShield / MCP</text>
+<text x="72" y="107" font-family="Arial,sans-serif" font-size="16" fill="#a3c7cc">Purpose-aware provenance control for AI agent toolchains</text>
+<path d="M72 130H1208" stroke="#2c5c66"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<rect x="340" y="161" width="600" height="88" rx="16" fill="#173a44" stroke="#39928f"/>
+<text x="640" y="194" fill="#e7f9f5" font-size="21" font-weight="700">Agent / Trusted MCP Host</text>
+<text x="640" y="222" fill="#a5cecf" font-size="15">Verified principal · Workflow purpose · Tool request</text>
+<path d="M640 249V286" stroke="#55d9c9" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="105" y="293" width="1070" height="278" rx="22" fill="#102a35" stroke="#338a86" stroke-width="2"/>
+<text x="640" y="333" fill="#73f0db" font-size="24" font-weight="700">TRACESHIELD POLICY ENFORCEMENT</text>
+<g fill="#173f49" stroke="#326b71" stroke-width="1.5">
+ <rect x="143" y="366" width="225" height="135" rx="14"/>
+ <rect x="399" y="366" width="225" height="135" rx="14"/>
+ <rect x="656" y="366" width="225" height="135" rx="14"/>
+ <rect x="911" y="366" width="225" height="135" rx="14"/>
+</g>
+<g fill="#effff8" font-size="19" font-weight="700">
+ <text x="255" y="417">Tool Boundary</text>
+ <text x="511" y="417">Provenance</text>
+ <text x="768" y="417">Transformation</text>
+ <text x="1023" y="417">Purpose + Egress</text>
+</g>
+<g fill="#a9cbd0" font-size="14">
+ <text x="255" y="445">scope / schema pin</text><text x="255" y="468">untrusted content</text>
+ <text x="511" y="445">source / sensitivity</text><text x="511" y="468">parent dependency</text>
+ <text x="768" y="445">verified aggregation</text><text x="768" y="468">conservative lowering</text>
+ <text x="1023" y="445">destination policy</text><text x="1023" y="468">allow / deny</text>
+</g>
+<path d="M640 570V605" stroke="#55d9c9" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="145" y="613" width="285" height="86" rx="14" fill="#123f43" stroke="#49aa95"/>
+<rect x="499" y="613" width="285" height="86" rx="14" fill="#123f43" stroke="#49aa95"/>
+<rect x="853" y="613" width="285" height="86" rx="14" fill="#123f43" stroke="#49aa95"/>
+<g fill="#edfff8" font-size="19" font-weight="700">
+ <text x="287" y="647">MCP Tools</text>
+ <text x="640" y="647">Audit Evidence</text>
+ <text x="996" y="647">Replay & Evaluation</text>
+</g>
+<g fill="#a5cdd0" font-size="14">
+ <text x="287" y="674">synthetic / isolated</text>
+ <text x="640" y="674">policy decision hashes</text>
+ <text x="996" y="674">security vs. utility</text>
+</g>
+</g>
+<text x="72" y="748" font-family="Arial,sans-serif" font-size="12" fill="#81a8b2">Research architecture: full integration is planned; current runnable prototype is an offline deterministic simulator.</text>
+</svg>

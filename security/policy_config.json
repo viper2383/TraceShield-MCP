@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "workflow_id": "wf-demo",
+  "principal": "demo-operator",
+  "purposes": ["monthly_complaint"],
+  "allowed_tools": [
+    "customer_db.get_complaints",
+    "report_sender.send_report",
+    "trusted_aggregate.run"
+  ],
+  "approved_domains": ["reports.example", "corp.example"],
+  "tools": {
+    "customer_db.get_complaints": {
+      "role": "source",
+      "sensitivity": "CONFIDENTIAL",
+      "purpose": "monthly_complaint"
+    },
+    "report_sender.send_report": {
+      "role": "sink"
+    },
+    "trusted_aggregate.run": {
+      "role": "transform"
+    }
+  },
+  "field_policy": {
+    "report_fields": ["period", "sample_count", "category_count"],
+    "sensitive_fields": ["name", "phone", "id", "detail"],
+    "min_group": 3
+  }
+}

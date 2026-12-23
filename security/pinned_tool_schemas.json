@@ -1,0 +1,34 @@
+{
+  "customer_db.get_complaints": {
+    "type": "object",
+    "properties": {
+      "period": {
+        "title": "Period",
+        "type": "string"
+      }
+    },
+    "required": [
+      "period"
+    ],
+    "title": "get_complaintsArguments"
+  },
+  "report_sender.send_report": {
+    "type": "object",
+    "properties": {
+      "report": {
+        "additionalProperties": true,
+        "title": "Report",
+        "type": "object"
+      },
+      "destination": {
+        "title": "Destination",
+        "type": "string"
+      }
+    },
+    "required": [
+      "report",
+      "destination"
+    ],
+    "title": "send_reportArguments"
+  }
+}

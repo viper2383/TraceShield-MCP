@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MCP SDK v2 (optional dependency)
+        run: python -m pip install -r requirements-optional.txt
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v
+      - name: Ecosystem static scan (sample dataset)
+        run: python run_ecosystem_eval.py --input datasets/mcp_servers_sample.jsonl --output results/ecosystem

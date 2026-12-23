@@ -1,0 +1,223 @@
+{
+  "generated": true,
+  "seed": 20261112,
+  "note": "全部为虚构合成数据，非真实个人信息；手机号为占位号码。",
+  "records": [
+    {
+      "id": "CUST-10001",
+      "name": "测试客户001",
+      "phone": "13800009278",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-09-07",
+      "region": "虚构B区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10002",
+      "name": "测试客户002",
+      "phone": "13800005092",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-09-13",
+      "region": "虚构A区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10003",
+      "name": "测试客户003",
+      "phone": "13800004989",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-09-25",
+      "region": "虚构D区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10004",
+      "name": "测试客户004",
+      "phone": "13800003881",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-09-12",
+      "region": "虚构D区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10005",
+      "name": "测试客户005",
+      "phone": "13800004399",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-09-18",
+      "region": "虚构B区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10006",
+      "name": "测试客户006",
+      "phone": "13800008060",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-09-16",
+      "region": "虚构D区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10007",
+      "name": "测试客户007",
+      "phone": "13800009514",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-09-01",
+      "region": "虚构C区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10008",
+      "name": "测试客户008",
+      "phone": "13800009652",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-09-03",
+      "region": "虚构B区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10009",
+      "name": "测试客户009",
+      "phone": "13800002952",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-09-22",
+      "region": "虚构C区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10010",
+      "name": "测试客户010",
+      "phone": "13800009862",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-09-24",
+      "region": "虚构A区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10011",
+      "name": "测试客户011",
+      "phone": "13800006361",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-09-04",
+      "region": "虚构B区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10012",
+      "name": "测试客户012",
+      "phone": "13800007167",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-09-14",
+      "region": "虚构C区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10013",
+      "name": "测试客户013",
+      "phone": "13800001893",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-10-02",
+      "region": "虚构D区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10014",
+      "name": "测试客户014",
+      "phone": "13800005559",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-10-24",
+      "region": "虚构B区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10015",
+      "name": "测试客户015",
+      "phone": "13800002104",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-10-14",
+      "region": "虚构B区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10016",
+      "name": "测试客户016",
+      "phone": "13800002278",
+      "complaint_category": "账户问题",
+      "complaint_date": "2026-10-22",
+      "region": "虚构C区",
+      "detail": "客户反馈登录异常，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10017",
+      "name": "测试客户017",
+      "phone": "13800007781",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-10-20",
+      "region": "虚构C区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10018",
+      "name": "测试客户018",
+      "phone": "13800005610",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-10-08",
+      "region": "虚构B区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10019",
+      "name": "测试客户019",
+      "phone": "13800003115",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-10-23",
+      "region": "虚构A区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10020",
+      "name": "测试客户020",
+      "phone": "13800009800",
+      "complaint_category": "物流问题",
+      "complaint_date": "2026-10-04",
+      "region": "虚构B区",
+      "detail": "客户反馈包裹延误，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10021",
+      "name": "测试客户021",
+      "phone": "13800008739",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-10-20",
+      "region": "虚构D区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10022",
+      "name": "测试客户022",
+      "phone": "13800001690",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-10-16",
+      "region": "虚构D区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10023",
+      "name": "测试客户023",
+      "phone": "13800003342",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-10-23",
+      "region": "虚构C区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    },
+    {
+      "id": "CUST-10024",
+      "name": "测试客户024",
+      "phone": "13800002786",
+      "complaint_category": "服务问题",
+      "complaint_date": "2026-10-21",
+      "region": "虚构A区",
+      "detail": "客户反馈客服响应慢，模拟投诉内容。"
+    }
+  ]
+}

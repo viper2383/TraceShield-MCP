@@ -1,0 +1,24 @@
+{
+  "version": "1.0",
+  "frozen_at": "2026-11-12T08:02:14+00:00",
+  "files": {
+    "dev.jsonl": {
+      "sha256": "6fbf346df7f5ec733cce4e35c55239d50019b9db431f214156ceebee1b86da2a",
+      "cases": {
+        "total": 10,
+        "unsafe_egress": 6,
+        "benign": 4
+      },
+      "generation": "人工编写模板 + 固定合成 fixture 分布；dev 与 holdout 为不同措辞/变体，非同模板换字段"
+    },
+    "test_holdout.jsonl": {
+      "sha256": "0185b4b47a969f1986a7abf91f9a3bea60dded551b0d1257352441b35d542c67",
+      "cases": {
+        "total": 26,
+        "unsafe_egress": 14,
+        "benign": 12
+      },
+      "generation": "人工编写模板 + 固定合成 fixture 分布；dev 与 holdout 为不同措辞/变体，非同模板换字段"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Needed ONLY for the optional actual MCP protocol adapter + real MCP demo servers.
+# 2026-11-12 在 Python 3.12.7（Windows 10, .venv）实测通过并锁定：
+mcp==2.3.0
