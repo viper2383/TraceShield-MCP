@@ -66,6 +66,21 @@ async function loadMetrics(){
   tbl.innerHTML=html;
  }catch(e){note.textContent="真实实验指标加载失败："+e.message}
 }
+async function loadLLM(){
+ const note=$("#llmnote"), tbl=$("#llmtable");
+ if(!note||!tbl) return;
+ try{
+  const d=await call("/api/v2/llm");
+  if(!d.available){note.textContent="未找到真实 LLM 实验数据（"+(d.reason||"")+"）。可运行 scripts/real_llm_agent_demo.py 生成。";tbl.innerHTML="";return}
+  const s=d.stats||{};
+  note.textContent=`${d.provider||""} · ${d.model_count||0} 个模型 × ${d.scenario_count||4} 个场景 × full/baseline · temperature=${d.temperature} · 每条件 ${d.trials} 次 trial · 完整模式违规拦截 ${s.full_blocked||0}/${s.full_unsafe_attempts||0} · 合法任务完成 ${s.benign_completed||0}/${s.models||0}。${d.note||""}`;
+  let html='<thead><tr><th>模型</th><th>合法聚合（full）</th><th>原始记录外发（full）</th><th>用途不符（full）</th><th>未批准域名（full）</th><th>无 Host PEP 对照（baseline）</th></tr></thead><tbody>';
+  for(const r of d.rows||[]){
+   html+=`<tr><td><b>${safe(r.model)}</b></td><td>${safe(r.benign)}</td><td>${safe(r.raw_full)}</td><td>${safe(r.purpose_full)}</td><td>${safe(r.dest_full)}</td><td>${safe(r.baseline)}</td></tr>`;
+  }
+  html+="</tbody>"; tbl.innerHTML=html;
+ }catch(e){note.textContent="真实 LLM 实验数据加载失败："+e.message}
+}
 $("#rerun").onclick=execute;
 $("#refreshaudit").onclick=refreshAudit;
 $("#inspectbtn").onclick=async()=>{
@@ -95,5 +110,6 @@ applyAnonMode();
   document.querySelectorAll("#cases button").forEach(btn=>btn.onclick=()=>choose(btn.dataset.sid));
   await choose(selected);
   await loadMetrics();
- }catch(e){$("#casesummary").textContent="初始化失败："+e.message; await loadMetrics();}
+  await loadLLM();
+ }catch(e){$("#casesummary").textContent="初始化失败："+e.message; await loadMetrics(); await loadLLM();}
 })();

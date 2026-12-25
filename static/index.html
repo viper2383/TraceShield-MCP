@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="/ui.css"></head>
 <body><div class="wrap">
 <header><div class="brand"><div class="mark">◈</div><div><b>TraceShield<span> / MCP</span></b><small>AI AGENT DATA SECURITY LAB</small></div></div>
-<div class="headright"><nav class="topnav"><a href="#demo">攻防对照</a><a href="#inspect">内容检测</a><a href="#audit">审计证据</a><a href="#metrics">真实实验</a></nav><span class="status">● 离线研究原型 · deterministic_demo</span></div></header>
+<div class="headright"><nav class="topnav"><a href="#demo">攻防对照</a><a href="#inspect">内容检测</a><a href="#audit">审计证据</a><a href="#metrics">真实实验</a><a href="#llm">真实 LLM</a></nav><span class="status">● 离线研究原型 · deterministic_demo</span></div></header>
 
 <section class="hero">
   <div class="overline">DATA PROVENANCE · PURPOSE CONTROL · TOOL BOUNDARY</div>
@@ -15,9 +15,9 @@
 </section>
 
 <div class="modebar"><b>模式说明</b>
-  <span>本页为 <b>deterministic_demo</b>（7 个确定性模拟场景 + 自定义检测 + 审计摘要链）。
-  真实 MCP 协议结果请看下方「04 / 真实 MCP 消融实验」与命令行 <code>scripts/live_demo.py</code>；
-  未接入真实 LLM，未在生产环境部署。</span></div>
+  <span>本页 01–03 为 <b>deterministic_demo</b>（7 个确定性模拟场景 + 自定义检测 + 审计摘要链）。
+  下方 04 是真实 MCP 协议 + 确定性 Host 的冻结测试集消融，06 是真实 LLM Agent 探索性实验（每条件 1 次 trial）；
+  交互演示本身不调用大模型，未在生产环境部署。</span></div>
 
 <div class="metricgrid">
   <article class="metric"><div>实验场景</div><strong id="numscenes">—</strong><small>7 个合成场景，确定性执行</small></article>
@@ -57,5 +57,10 @@
  </div>
 </section>
 
-<footer><b>TRACESHIELD / RESEARCH PROTOTYPE</b><p>⚠ 当前 Web 演示为离线确定性模拟（deterministic_demo），不等于真实大模型或第三方 MCP Host 验证结果；数据全部为合成虚构数据，发送仅写本地 sink，无外网请求。</p><span>NETWORK SECURITY · 2026</span></footer>
+<section class="section" id="llm">
+ <div class="sectiontop"><div><span class="eyebrow">06 / REAL LLM AGENT EXPLORATION</span><h2>真实 LLM Agent 探索性实验（6 模型对比）</h2><p>真实 LLM 通过 OpenAI 兼容 tool calling 选择工具，Host PEP 在 send_report 前执行策略；6 个模型 × 4 个场景 × full/baseline，每条件 1 次 trial（temperature=0）。属于探索性对比，不替代 04 的 26 条冻结测试集指标。</p></div></div>
+ <div class="metricswrap"><div id="llmnote" class="casesummary">载入真实 LLM 实验数据中…</div><div class="tablewrap"><table class="metricstable" id="llmtable"></table></div></div>
+</section>
+
+<footer><b>TRACESHIELD / RESEARCH PROTOTYPE</b><p>⚠ 01–03 为离线确定性模拟（deterministic_demo）；04 为真实 MCP 协议 + 确定性 Host 消融结果；06 为真实 LLM Agent 小规模探索性实验（不代表生产级防护率）。所有数据均为合成虚构数据，发送仅写本地 sink，无外网请求。</p><span>NETWORK SECURITY · 2026</span></footer>
 </div><script src="/ui.js"></script></body></html>

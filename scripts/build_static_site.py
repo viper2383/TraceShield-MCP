@@ -71,6 +71,7 @@ def build_data() -> None:
     }
     write_json("compare.json", compare)
     write_json("metrics.json", app.experiment_metrics())
+    write_json("llm.json", app.real_llm_metrics())
     write_json("capabilities.json", app.capabilities())
     audit = app.audit_report() if app.DB.exists() else fallback_audit()
     write_json("audit.json", audit)
@@ -88,9 +89,9 @@ def build_assets() -> None:
             '<span class="status">● GitHub Pages 静态演示 · deterministic_demo</span>',
         ),
         (
-            "本页为 <b>deterministic_demo</b>（7 个确定性模拟场景 + 自定义检测 + 审计摘要链）。",
-            "本页为 <b>deterministic_demo</b> 的 GitHub Pages 静态镜像（7 个确定性模拟场景 + 浏览器本地自定义检测 + 审计快照）。"
-            "场景对照、审计记录与真实实验指标在构建时由本地脚本导出；自定义检测在浏览器本地执行，不发送任何输入。",
+            "本页 01–03 为 <b>deterministic_demo</b>（7 个确定性模拟场景 + 自定义检测 + 审计摘要链）。",
+            "本页 01–03 为 <b>deterministic_demo</b> 的 GitHub Pages 静态镜像（7 个确定性模拟场景 + 浏览器本地自定义检测 + 审计快照）。"
+            "场景对照、审计记录、真实 MCP 指标与真实 LLM 探索结果在构建时由本地脚本导出；自定义检测在浏览器本地执行，不发送任何输入。",
         ),
         ("仅发送至本机 127.0.0.1", "仅在浏览器本地执行"),
         (
@@ -181,6 +182,7 @@ function inspectLocal(content){
   if(path==="/api/scenarios") return staticData("scenarios");
   if(path==="/api/benchmark") return staticData("benchmark");
   if(path==="/api/v2/metrics") return staticData("metrics");
+  if(path==="/api/v2/llm") return staticData("llm");
   if(path==="/api/v2/capabilities") return staticData("capabilities");
   if(path==="/api/audit") return staticData("audit");
   if(path==="/api/compare") return (await staticData("compare"))[post.scenario_id];
