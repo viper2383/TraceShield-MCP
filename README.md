@@ -10,7 +10,7 @@
 - 基于官方 **MCP Python SDK v2**（本机实测 `mcp==2.3.0`，协商协议 `2026-07-28`，**stdio 子进程**）
 - 真实 `Client ↔ MCPServer` 协议交互，不是函数 mock
 - 全部数据为**合成虚构数据**；所有"发送"仅写**本地 JSONL sink**，无真实网络外发
-- 研究原型（非生产级安全产品）：**未接入真实 LLM**，未在企业环境部署
+- 研究原型（非生产级安全产品）：未在企业环境部署；Web 演示与 26 条消融指标分别为 `deterministic_demo` / `real_mcp_deterministic_host`；另提供真实 LLM Agent 探索性脚本（`real_llm_agent`，见 `docs/真实LLM_Agent探索性实验报告.md`）
 - **在线演示（GitHub Pages 静态镜像）**：<https://viper2383.github.io/TraceShield-MCP/>
 
 ---
@@ -197,6 +197,16 @@ python app.py        # 浏览器打开 http://127.0.0.1:8765
 
 静态站由 `scripts/build_static_site.py` 生成到 `site/`，无后端依赖，可直接由 GitHub Pages 或任意静态服务器托管。
 
+### 真实 LLM Agent 探索（可选）
+
+需要一个支持 function/tool calling 的 OpenAI 兼容模型接口；API Key 只通过环境变量传入，不写入仓库：
+
+```bash
+TRACESHIELD_LLM_BASE_URL=https://.../v1 TRACESHIELD_LLM_API_KEY=... TRACESHIELD_LLM_MODEL=... .venv/Scripts/python.exe scripts/real_llm_agent_demo.py --trials 1 --temperature 0
+```
+
+脚本让真实 LLM 通过 tool calling 选择 `read_complaints` / `aggregate_complaints` / `send_report` / `fetch_page`；Host 在 `send_report` 前执行 PEP（`full`），或用 `--modes baseline` 绕过 PEP 对照。结果单独标记为 `real_llm_agent`，输出到 `results/real_llm/<timestamp>/`，并给出 `calls`、`sink` 写入、Server DLP 拒绝与结论；不改变既有的 26 条冻结测试集指标。
+
 ---
 
 ## 配置化策略
@@ -285,6 +295,10 @@ AI Agent（确定性 Host 工作流）
 - 运行模式：`real_mcp_deterministic_host`（真实 MCP 协议 + 确定性 Host，**未接入真实 LLM**）；
 - 测试：**120 项**（原 107 + 配置化 9 + 生态 4）全部通过；
 - 更多证据：`docs/`（阶段报告、实验设计、失败样本、血缘设计、真实联调记录）。
+- 真实 LLM Agent 探索（`real_llm_agent`）：
+  - 单模型详细报告：`docs/真实LLM_Agent探索性实验报告.md`（1 个模型 × 6 个场景 × 1 trial）
+  - 多模型探索性对比：`docs/多模型真实LLM_Agent对比实验_20261225.md`（阿里百炼(福建) 6 个模型 × 4 个场景 × full/baseline，每个条件 1 trial；合法聚合全部完成，多数模型违规调用被 Host 以 PR-002/PR-003/PR-004 拦截，baseline 下用途不符/未批准域名请求被服务端接受写入 sink）
+  - 样本小且模型行为有随机性，不替代上表 26 条冻结测试集指标。
 
 ## 项目结构
 
@@ -316,7 +330,7 @@ TraceShield-MCP/
 
 ## 已知限制
 
-- **未接入真实 LLM**：确定性 Host 工作流；不衡量模型是否"听从"提示注入；
+- **真实 LLM 范围有限**：26 条冻结测试集仍是确定性 Host 工作流（`real_mcp_deterministic_host`）；真实 LLM Agent 只做了小规模探索性实验（1 个模型、6 个场景、1 次 trial），结果受模型随机性影响，不能当作生产级真实 LLM 防护率；
 - **非生产级**：Host 授权为演示级内部上下文，非 OAuth；Host 被攻陷 / Server 私自联网不在保护范围内；
 - 数据集为小型自建（10 + 26），指标为演示级证据，不宣称生产防护率；
 - `min_group >= 3` 是保守演示阈值，不是 k-匿名 / 差分隐私证明；
