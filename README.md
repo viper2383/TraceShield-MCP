@@ -11,6 +11,7 @@
 - 真实 `Client ↔ MCPServer` 协议交互，不是函数 mock
 - 全部数据为**合成虚构数据**；所有"发送"仅写**本地 JSONL sink**，无真实网络外发
 - 研究原型（非生产级安全产品）：**未接入真实 LLM**，未在企业环境部署
+- **在线演示（GitHub Pages 静态镜像）**：<https://viper2383.github.io/TraceShield-MCP/>
 
 ---
 
@@ -181,6 +182,11 @@ Server/工具数、source/sink 语义分类、同时含 source+sink 的 Server �
 
 ### Web 演示页面
 
+- **在线演示（GitHub Pages 静态镜像）**：<https://viper2383.github.io/TraceShield-MCP/>
+  - 场景对照、审计快照与真实消融指标在构建时由本地脚本导出；自定义内容检测在浏览器本地执行，不发送任何输入；
+  - 本地访问时可在地址后加 `?anon=1` 进入匿名演示模式（隐藏界面上的作品名称，用于比赛现场演示）。
+- **本地实时版**（带实时 API）：
+
 ```bash
 python app.py        # 浏览器打开 http://127.0.0.1:8765
 ```
@@ -188,6 +194,8 @@ python app.py        # 浏览器打开 http://127.0.0.1:8765
 零依赖离线演示（`deterministic_demo` 层）：7 个确定性场景、自定义内容检测、审计摘要链。
 **注意**：Web 页面是演示层，不等同于真实 MCP 协议结果；真实 MCP 证据请看 CLI 与 `results/`。
 默认只绑定 `127.0.0.1`，不联网。
+
+静态站由 `scripts/build_static_site.py` 生成到 `site/`，无后端依赖，可直接由 GitHub Pages 或任意静态服务器托管。
 
 ---
 
@@ -300,7 +308,8 @@ TraceShield-MCP/
 ├── tests/                  # 120 项测试
 ├── scripts/                # live_demo.py / thirdparty_probe.py / 图表与 Word 生成脚本等
 ├── docs/                   # 设计、实验、验收与接入文档
-├── app.py / engine.py / scenarios.py / static/   # 原有零依赖 Web 演示
+├── app.py / engine.py / scenarios.py / static/   # 零依赖 Web 演示（本地实时版）
+├── site/                   # GitHub Pages 静态镜像（无后端，由 scripts/build_static_site.py 生成）
 ├── LICENSE / SECURITY.md
 └── .github/workflows/tests.yml
 ```

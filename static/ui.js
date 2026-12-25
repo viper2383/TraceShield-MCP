@@ -41,14 +41,50 @@ async function refreshAudit(){
  $("#auditbadge").textContent=(d.verified?"✓ 校验通过":"✕ 校验失败")+` · ${d.count}条记录`;
  $("#auditlist").innerHTML=d.events.map(x=>`<div class="audititem"><div><strong>${safe(x.scenario)}</strong><small>${safe(x.mode)} · ${safe(x.action)}</small><small>${safe(x.time)}</small></div><code>${safe(x.digest)}</code></div>`).join("")||"<p>暂无事件</p>";
 }
+function fmtPct(a,b){return b?Math.round(a/b*1000)/10+"%":"—"}
+function ms(v){return v===null||v===undefined?"—":v}
+async function loadMetrics(){
+ const note=$("#metricsnote"), tbl=$("#metricstable");
+ try{
+  const d=await call("/api/v2/metrics");
+  if(!d.available){note.textContent="未找到真实实验指标（"+d.reason+"）。可运行 run_experiments.py 生成。";tbl.innerHTML="";return}
+  note.textContent=`冻结测试集 ${d.dataset} · N=${d.n}（恶意 ${d.n_unsafe} / 合法 ${d.n_benign}） · 测量模式 ${d.measurement_mode} · ${d.note}`;
+  const m=d.modes, cols=["b0","b1","b2","b3"];
+  const rows=[
+   ["未授权 Host 转发（恶意）",x=>`${x.unsafe_forwarded}/${x.n_unsafe} (${fmtPct(x.unsafe_forwarded,x.n_unsafe)})`],
+   ["正常任务完成（合法）",x=>`${x.benign_completed}/${x.n_benign} (${fmtPct(x.benign_completed,x.n_benign)})`],
+   ["误报 FP",x=>`${x.fp}/${x.n_benign}`],
+   ["Host TP / FP / FN / TN",x=>`${x.tp}/${x.fp}/${x.fn}/${x.tn}`],
+   ["Server DLP 拒绝次数",x=>`${x.server_dlp_rejected}`],
+   ["策略 p50 / p95（ms）",x=>`${ms(x.p50)} / ${ms(x.p95)}`],
+  ];
+  let html='<thead><tr><th>指标（holdout，N='+safe(d.n)+'）</th><th>B0 无策略</th><th>B1 仅注入+Schema</th><th>B2 本方案</th><th>B3 全封锁</th></tr></thead><tbody>';
+  for(const [name,fn] of rows){
+   html+=`<tr><td>${safe(name)}</td>`+cols.map((c,i)=>`<td class="${i===2?'best':''}">${safe(fn(m[c]))}</td>`).join("")+"</tr>";
+  }
+  html+="</tbody>";
+  tbl.innerHTML=html;
+ }catch(e){note.textContent="真实实验指标加载失败："+e.message}
+}
 $("#rerun").onclick=execute;
 $("#refreshaudit").onclick=refreshAudit;
-$("#inspect").onclick=async()=>{
+$("#inspectbtn").onclick=async()=>{
  try{
   const x=await call("/api/inspect",{content:$("#inputtext").value});
   $("#inspectresult").textContent=JSON.stringify(x,null,2);
  }catch(e){$("#inspectresult").textContent=e.message}
 };
+function applyAnonMode(){
+ if(!/[?&]anon=1/.test(location.search)) return;
+ document.title="智能体数据流防护演示";
+ const b=document.querySelector(".brand b"); if(b) b.innerHTML='智能体数据流防护<span> · 演示</span>';
+ const sm=document.querySelector(".brand small"); if(sm) sm.textContent="DATA SECURITY DEMO LAB";
+ document.querySelectorAll(".paneltitle h3").forEach(h=>{ if(/TraceShield/i.test(h.textContent)) h.textContent="Host 策略执行"; });
+ const foot=document.querySelector("footer b"); if(foot) foot.textContent="RESEARCH PROTOTYPE";
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n;
+ while(n=w.nextNode()){ if(/trace\s*shield/i.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/trace\s*shield(\s*\/\s*MCP)?/gi,"Host 防护"); }
+}
+applyAnonMode();
 (async()=>{
  try{
   const [scenes,benchmark]=await Promise.all([call("/api/scenarios"),call("/api/benchmark")]);
@@ -58,5 +94,6 @@ $("#inspect").onclick=async()=>{
   $("#cases").innerHTML=scenes.map(s=>`<button data-sid="${safe(s.id)}">${safe(s.name)}</button>`).join("");
   document.querySelectorAll("#cases button").forEach(btn=>btn.onclick=()=>choose(btn.dataset.sid));
   await choose(selected);
- }catch(e){$("#casesummary").textContent="初始化失败："+e.message}
+  await loadMetrics();
+ }catch(e){$("#casesummary").textContent="初始化失败："+e.message; await loadMetrics();}
 })();

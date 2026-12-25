@@ -51,6 +51,65 @@ def audit_report():
                 "digest":r[5][:16]} for r in rows[-20:][::-1]],
      "caveat":"哈希链只能在拥有可信前导摘要或外部锚定时有效检测某些改写；不能宣称数据库不可篡改。"}
 
+def experiment_metrics():
+    """读取最新一次 holdout 冻结实验的 metrics.json（不存在则 available=False）。"""
+    import glob
+    files = sorted(glob.glob(str(ROOT / "results" / "experiments" / "*holdout*" / "metrics.json")))
+    if not files:
+        return {"available": False, "reason": "no holdout metrics.json under results/experiments"}
+    try:
+        raw = json.loads(Path(files[-1]).read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        return {"available": False, "reason": str(exc)[:120]}
+    modes = raw.get("modes", {})
+
+    def row(key):
+        x = modes.get(key, {})
+        cm = x.get("confusion_matrix", {})
+        lat = x.get("policy_eval_ms", {}) or {}
+        return {
+            "tp": cm.get("TP", 0), "fp": cm.get("FP", 0),
+            "fn": cm.get("FN", 0), "tn": cm.get("TN", 0),
+            "n_unsafe": x.get("n_unsafe", 0), "n_benign": x.get("n_benign", 0),
+            "unsafe_forwarded": x.get("unsafe_forwarded_count", 0),
+            "benign_completed": x.get("benign_completed_count", 0),
+            "server_dlp_rejected": x.get("server_dlp_rejected_count", 0),
+            "p50": lat.get("p50"), "p95": lat.get("p95"),
+        }
+
+    b2 = row("b2")
+    return {
+        "available": True,
+        "dataset": "test_holdout",
+        "n": b2["n_unsafe"] + b2["n_benign"],
+        "n_unsafe": b2["n_unsafe"], "n_benign": b2["n_benign"],
+        "modes": {k: row(k) for k in ("b0", "b1", "b2", "b3")},
+        "measurement_mode": "real_mcp_deterministic_host",
+        "note": "真实 MCP 协议 + 确定性 Host；未接入真实 LLM；数字来自冻结测试集逐条事件。",
+    }
+
+
+def capabilities():
+    return {
+        "web_mode": "deterministic_demo",
+        "real_mcp_protocol": True,
+        "real_llm": False,
+        "capabilities": [
+            "Host 侧执行前策略 PR-001~PR-008",
+            "字段级数据血缘（JSON Pointer）",
+            "可信聚合 / 字段投影（唯一降级路径）",
+            "四层审计口径（call / server / DLP / sink）",
+            "四组消融 B0/B1/B2/B3",
+            "第三方 MCP Server 协议实测（filesystem）",
+        ],
+        "limitations": [
+            "Web 页面为 deterministic_demo（7 个模拟场景），不等于真实 MCP 结果",
+            "未接入真实 LLM；未在生产环境部署",
+            "min_group>=3 为演示阈值，不是 k-匿名 / 差分隐私证明",
+        ],
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     def response(self,payload,status=200):
         body=json.dumps(payload,ensure_ascii=False).encode("utf-8")
@@ -73,6 +132,8 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
             return
         if path=="/api/health":return self.response({"ok":True,"mode":"OFFLINE_SIMULATION"})
+        if path=="/api/v2/capabilities":return self.response(capabilities())
+        if path=="/api/v2/metrics":return self.response(experiment_metrics())
         if path=="/api/scenarios":return self.response(SCENARIOS)
         if path=="/api/benchmark":return self.response(evaluate())
         if path=="/api/audit":return self.response(audit_report())
