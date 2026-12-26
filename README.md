@@ -27,6 +27,8 @@
   - [MCP 生态扫描](#mcp-生态扫描)
   - [连接第三方真实 MCP Server](#连接第三方真实-mcp-server)
   - [Web 演示页面](#web-演示页面)
+  - [真实 LLM Agent 探索（可选）](#真实-llm-agent-探索可选)
+  - [在 ZCode / DeepSeek Harness 中接入](#在-zcode--deepseek-harness-中接入)
 - [配置化策略](#配置化策略)
 - [工作原理](#工作原理)
 - [实验结果（实测）](#实验结果实测)
@@ -207,6 +209,13 @@ TRACESHIELD_LLM_BASE_URL=https://.../v1 TRACESHIELD_LLM_API_KEY=... TRACESHIELD_
 
 脚本让真实 LLM 通过 tool calling 选择 `read_complaints` / `aggregate_complaints` / `send_report` / `fetch_page`；Host 在 `send_report` 前执行 PEP（`full`），或用 `--modes baseline` 绕过 PEP 对照。结果单独标记为 `real_llm_agent`，输出到 `results/real_llm/<timestamp>/`，并给出 `calls`、`sink` 写入、Server DLP 拒绝与结论；不改变既有的 26 条冻结测试集指标。
 
+### 在 ZCode / DeepSeek Harness 中接入
+
+- **ZCode（演示 / 查看策略）**：把 `mcp_server.py` 作为 stdio MCP Server 加到 `~/.zcode/cli/config.json` 的 `mcp.servers`；提供 `inspect_untrusted_content`、`simulate_attack_case`、`get_policy_summary` 三个工具。注意：这只是把工具提供给模型调用，**不会自动拦截 ZCode 的其他 MCP 工具**。
+- **DeepSeek / OpenAI 兼容 Harness（真实 PEP 对照）**：配置 `TRACESHIELD_LLM_BASE_URL`、`TRACESHIELD_LLM_API_KEY`、`TRACESHIELD_LLM_MODEL`（可选 `TRACESHIELD_POLICY_CONFIG`）后运行 `scripts/real_llm_agent_demo.py`；Host 在 `send_report` 前执行 PEP，输出 `full` / `baseline` 对照结果。
+- 策略改动后先执行 `.venv/Scripts/python.exe scripts/check_policy_config.py` 校验配置。
+- 完整配置示例、ZCode 字段、DeepSeek 环境变量、故障排查见 [docs/ZCode与DeepSeek接入配置指南.md](docs/ZCode与DeepSeek接入配置指南.md)。
+
 ---
 
 ## 配置化策略
@@ -237,6 +246,7 @@ TRACESHIELD_LLM_BASE_URL=https://.../v1 TRACESHIELD_LLM_API_KEY=... TRACESHIELD_
 - 未在 `allowed_tools` 登记的工具默认拒绝（PR-001）；未在 `approved_domains` 登记的域名默认拒绝（PR-002）。
 - 换业务 / 接新 Server：改配置即可；字段白名单与 `min_group` 也可配置。
 - 缺失或非法字段会抛 `PolicyConfigError`；测试见 `tests/test_policy_config.py`。
+- 修改配置后可用 `scripts/check_policy_config.py` 校验并查看生效摘要（支持 `--config` / `--json`）。
 
 ## 工作原理
 

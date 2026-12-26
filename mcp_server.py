@@ -6,6 +6,7 @@ No real network access or actual sensitive records.
 import json
 from engine import detect_injection,detect_sensitive
 from scenarios import run
+from security.config import PolicyConfigError, load_policy_config
 try:
     from mcp.server.mcpserver import MCPServer
 except ImportError as exc:
@@ -31,6 +32,22 @@ def inspect_untrusted_content(text:str)->str:
     return json.dumps({"action":"DENY" if hits else "REDACT" if sensitive else "ALLOW",
                        "injection_rules":hits,"sensitive_rules":sensitive,
                        "caveat":"Heuristic demo; not an LLM safety guarantee."},ensure_ascii=False)
+
+@mcp.tool()
+def get_policy_summary()->str:
+    """Read the active TraceShield policy config (from TRACESHIELD_POLICY_CONFIG or security/policy_config.json). Read-only, advisory; no secrets."""
+    try:
+        c=load_policy_config()
+    except PolicyConfigError as exc:
+        return json.dumps({"ok":False,"error":str(exc)},ensure_ascii=False)
+    return json.dumps({"ok":True,"version":c.version,"workflow_id":c.workflow_id,
+                       "principal":c.principal,"purposes":c.purposes,
+                       "allowed_tools":c.allowed_tools,"approved_domains":c.approved_domains,
+                       "tools":c.tools,
+                       "field_policy":{"report_fields":c.report_fields,
+                                       "sensitive_fields":c.sensitive_fields,
+                                       "min_group":c.min_group},
+                       "caveat":"Read-only config summary; this MCP adapter does not intercept other MCP tools."},ensure_ascii=False)
 
 if __name__=="__main__":
     mcp.run(transport="stdio")

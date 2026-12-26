@@ -9,10 +9,10 @@
 |---|---|---|
 | MCP 协议 | **真实** | 官方 Python SDK v2（mcp==2.3.0），stdio 子进程，协商协议 2026-07-28，真实 `list_tools` / `call_tool` |
 | MCP Server | **真实实现** | `demo_servers/customer_db_server.py`、`report_sender_server.py` 都是 `MCPServer` 实例，不是函数 mock |
-| 策略与血缘 | **真实代码** | `security/` 全部为可运行 Python，107 项测试覆盖 |
+| 策略与血缘 | **真实代码** | `security/` 全部为可运行 Python，120 项测试覆盖 |
 | 客户数据 | **合成** | `fixtures/customers_synthetic.json`（24 条虚构记录，固定 seed） |
 | 报表"发送" | **本地 sink** | 只写入本地 JSONL，无 HTTP/邮件/网络外发；`destination` 仅逻辑地址 |
-| LLM | **未接入** | 确定性 Host 工作流；运行模式 `real_mcp_deterministic_host` |
+| LLM | **探索性接入** | 提供 `scripts/real_llm_agent_demo.py`（真实 LLM tool calling + Host PEP）；26 条冻结测试集仍为确定性 Host（`real_mcp_deterministic_host`），真实 LLM 结果仅作探索性证据 |
 | 企业落地 | **未做** | 研究原型，未在生产环境部署 |
 
 ## 2. 第三方真实 MCP Server 接入实测（已跑通）
@@ -96,7 +96,7 @@
 | `requirements-optional.txt`（mcp==2.3.0） | ✅ 已有 |
 | `.gitignore`（排除身份材料/结果/虚拟环境） | ✅ 已补 |
 | 示例数据 `fixtures/`、冻结数据集 `datasets/` | ✅ 已有（全合成） |
-| 测试 `tests/` | ✅ 107 项 |
+| 测试 `tests/` | ✅ 120 项 |
 
 ### 4.3 发布步骤（本地已验证 git 可用）
 
@@ -115,5 +115,5 @@ git push -u origin main
 
 - 不写"兼容所有第三方 MCP Server"（仅实测过 1 个第三方 Server 的协议兼容）；
 - 不写"生产可用 / 企业级"（研究原型、演示级 Host 授权）；
-- 不写"真实 LLM 实验"（未接入 LLM）；
+- 真实 LLM 只能称小规模探索性实验（每条件 1 trial），不宣称生产级真实 LLM 防护率；
 - 不写"100% 防护率"（26 条自建冻结集，B2 完成率 83.3%，误报 2/12）。
